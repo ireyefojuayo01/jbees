@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jbees Lounge &amp; Fast Food — Where Pleasure Meets Class | Warri, Delta</title>
+<meta name="description" content="Jbees Lounge & Fast Food in Warri — premium eatery, lounge, grill, games arena and salon. Rated 4.1★ from 140 reviews. Dine in, order online or get delivery across Warri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d0b09;
+    --ink-2:#16120e;
+    --ink-3:#1f1a14;
+    --gold:#c9a24b;
+    --gold-soft:#e0c07a;
+    --cream:#f4ede1;
+    --muted:#a99e8c;
+    --line:rgba(201,162,75,.22);
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Jost',system-ui,sans-serif;
+    font-weight:300;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:.01em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:'Jost',sans-serif;font-size:.72rem;font-weight:500;
+    letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+    display:inline-flex;align-items:center;gap:.7em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7}
+  .section{padding:96px 0}
+  .section-head{max-width:640px;margin-bottom:52px}
+  .section-head h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:.35em 0 .3em}
+  .section-head p{color:var(--muted);font-size:1.02rem}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .35s ease,box-shadow .35s ease,padding .35s ease;
+    padding:20px 0;
+  }
+  header.scrolled{background:rgba(13,11,9,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:var(--ink-2);padding:3px;border:1px solid var(--line)}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.05}
+  .brand-txt b{font-family:'Cormorant Garamond',serif;font-size:1.32rem;font-weight:700;letter-spacing:.02em}
+  .brand-txt span{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:.86rem;letter-spacing:.06em;color:var(--cream);opacity:.82;transition:opacity .2s,color .2s;position:relative}
+  .nav-links a:hover{opacity:1;color:var(--gold-soft)}
+  .nav-cta{
+    border:1px solid var(--gold);color:var(--gold-soft)!important;opacity:1!important;
+    padding:10px 22px;border-radius:2px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+    transition:background .25s,color .25s;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--ink)!important}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:24px;height:2px;background:var(--cream);transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.05)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,9,.94) 0%,rgba(13,11,9,.72) 45%,rgba(13,11,9,.35) 100%)}
+  .hero-inner{position:relative;z-index:2;padding:120px 0 80px;max-width:720px}
+  .hero h1{font-size:clamp(2.9rem,7vw,5.4rem);margin:.28em 0 .22em;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero p.lead{font-size:clamp(1.02rem,1.6vw,1.22rem);color:#d9cfbe;max-width:520px;margin-bottom:34px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:2px;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+    transition:transform .2s,background .25s,color .25s,border-color .25s;cursor:pointer;border:1px solid transparent;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
+  .btn-ghost{border-color:rgba(244,237,225,.35);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-2px)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:26px;align-items:center;border-top:1px solid var(--line);padding-top:26px}
+  .hero-meta .item{display:flex;flex-direction:column;gap:2px}
+  .hero-meta .item b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-soft);font-weight:700}
+  .hero-meta .item span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:.95rem}
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;overflow:hidden}
+  .strip-track{display:flex;gap:56px;white-space:nowrap;animation:scroll 34s linear infinite;width:max-content}
+  .strip-track span{font-family:'Cormorant Garamond',serif;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:56px}
+  .strip-track span::after{content:"✦";color:var(--gold);font-size:.8rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{
+    position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;
+    background:var(--ink-2);transition:transform .35s,border-color .35s;
+  }
+  .svc:hover{transform:translateY(-6px);border-color:rgba(201,162,75,.5)}
+  .svc-img{height:210px;overflow:hidden}
+  .svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .svc:hover .svc-img img{transform:scale(1.07)}
+  .svc-body{padding:24px 24px 28px}
+  .svc-body h3{font-size:1.5rem;margin-bottom:8px}
+  .svc-body p{color:var(--muted);font-size:.92rem}
+  .svc-num{position:absolute;top:16px;right:18px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);opacity:.85;z-index:2;background:rgba(13,11,9,.6);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .dish{border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--ink);transition:border-color .3s,transform .3s}
+  .dish:hover{border-color:rgba(201,162,75,.5);transform:translateY(-4px)}
+  .dish-img{height:200px;overflow:hidden;position:relative}
+  .dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .dish:hover .dish-img img{transform:scale(1.06)}
+  .tag{position:absolute;top:12px;left:12px;background:rgba(13,11,9,.82);border:1px solid var(--line);color:var(--gold-soft);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 11px;border-radius:2px;font-weight:500}
+  .dish-body{padding:18px 20px 22px}
+  .dish-body h4{font-size:1.28rem;margin-bottom:5px}
+  .dish-body p{color:var(--muted);font-size:.86rem;line-height:1.5}
+  .menu-cta{text-align:center;margin-top:44px}
+
+  /* ---------- ABOUT / SPLIT ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .split-img{position:relative}
+  .split-img img{width:100%;height:520px;object-fit:cover;border-radius:3px}
+  .split-img::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:3px;z-index:-1;opacity:.5}
+  .split-txt h2{font-size:clamp(2rem,4vw,2.9rem);margin:.3em 0 .5em}
+  .split-txt p{color:var(--muted);margin-bottom:18px}
+  .feat-list{list-style:none;margin-top:26px;display:grid;gap:14px}
+  .feat-list li{display:flex;gap:14px;align-items:flex-start;font-size:.95rem}
+  .feat-list li::before{content:"✦";color:var(--gold);font-size:.9rem;margin-top:2px}
+  .feat-list b{color:var(--cream);font-weight:500}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rating-hero{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-bottom:48px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .rating-big{font-family:'Cormorant Garamond',serif;font-size:4.4rem;line-height:1;color:var(--gold-soft);font-weight:700}
+  .rating-meta .stars{font-size:1.15rem;margin-bottom:4px}
+  .rating-meta p{color:var(--muted);font-size:.9rem}
+  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .rev{border:1px solid var(--line);border-radius:3px;padding:30px 30px 26px;background:var(--ink);position:relative}
+  .rev .quote{font-family:'Cormorant Garamond',serif;font-size:3.4rem;color:var(--gold);opacity:.35;line-height:.6;position:absolute;top:22px;right:26px}
+  .rev .stars{font-size:.9rem;margin-bottom:14px}
+  .rev p{font-size:1rem;color:#e2d9c9;font-style:italic;margin-bottom:20px}
+  .rev .who{display:flex;align-items:center;gap:12px}
+  .rev .avatar{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.15rem}
+  .rev .who b{display:block;font-size:.92rem;font-weight:500;color:var(--cream)}
+  .rev .who span{font-size:.76rem;color:var(--muted)}
+
+  /* ---------- DELIVERY ---------- */
+  .delivery{position:relative;overflow:hidden;background:var(--ink-3)}
+  .delivery .wrap{position:relative;z-index:2}
+  .del-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .del-card{border:1px solid var(--line);border-radius:3px;padding:30px 26px;background:rgba(13,11,9,.5)}
+  .del-card .ic{font-size:1.6rem;color:var(--gold);margin-bottom:14px}
+  .del-card h4{font-size:1.3rem;margin-bottom:6px}
+  .del-card p{color:var(--muted);font-size:.9rem}
+  .del-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+  .info-block{margin-bottom:30px}
+  .info-block .lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:500}
+  .info-block .val{font-size:1.05rem;color:var(--cream)}
+  .info-block .val a:hover{color:var(--gold-soft)}
+  .hours-table{width:100%;border-collapse:collapse;margin-top:8px}
+  .hours-table td{padding:9px 0;border-bottom:1px solid rgba(201,162,75,.12);font-size:.92rem;color:var(--muted)}
+  .hours-table td:last-child{text-align:right;color:var(--cream)}
+  .hours-table tr.today td{color:var(--gold-soft);font-weight:500}
+  .status-pill{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:20px;border:1px solid var(--line);margin-bottom:14px}
+  .status-pill .dot{width:8px;height:8px;border-radius:50%;background:#4caf50;box-shadow:0 0 8px #4caf50}
+  .status-pill.closed .dot{background:#c0392b;box-shadow:0 0 8px #c0392b}
+  .map-frame{border:1px solid var(--line);border-radius:3px;overflow:hidden;height:100%;min-height:420px}
+  .map-frame iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.3) contrast(1.05)}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink-2);border-top:1px solid var(--line);padding:56px 0 30px}
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .foot-brand{max-width:320px}
+  .foot-brand .brand{margin-bottom:16px}
+  .foot-brand p{color:var(--muted);font-size:.9rem}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .foot-col h5{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:500;font-family:'Jost',sans-serif}
+  .foot-col a,.foot-col p{display:block;color:var(--muted);font-size:.9rem;margin-bottom:9px;transition:color .2s}
+  .foot-col a:hover{color:var(--gold-soft)}
+  .foot-bottom{padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.8rem}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .services-grid,.menu-grid,.del-grid{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr;gap:40px}
+    .split-img img{height:400px}
+    .contact-grid{grid-template-columns:1fr;gap:40px}
+    .rev-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:720px){
+    .nav-links{
+      position:fixed;top:0;right:0;height:100vh;width:min(78vw,320px);
+      background:var(--ink-2);flex-direction:column;justify-content:center;gap:26px;
+      transform:translateX(100%);transition:transform .35s ease;border-left:1px solid var(--line);padding:40px;
+    }
+    .nav-links.open{transform:none}
+    .nav-links a{font-size:1.05rem}
+    .burger{display:flex;z-index:110}
+    .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .section{padding:68px 0}
+    .services-grid,.menu-grid,.del-grid{grid-template-columns:1fr}
+    .hero-meta{gap:18px}
+    .hero-meta .item b{font-size:1.25rem}
+    .rating-big{font-size:3.4rem}
+    .foot-cols{gap:36px}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="images/logo.png" alt="Jbees logo">
+      <span class="brand-txt"><b>Jbees</b><span>Lounge &amp; Fast Food</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Experience</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Visit</a>
+      <a href="tel:+2348103709008" class="nav-cta">Book a Table</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="images/lounge.jpg" alt="Jbees lounge interior"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Warri · Delta State · Nigeria</span>
+    <h1>Where Pleasure<br>Meets <em>Class</em></h1>
+    <p class="lead">Premium cocktails, exquisite dining, a flame-fired grill, a games arena and a luxury salon — all under one roof in Ugbomoro, Warri.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-gold">Explore the Menu</a>
+      <a href="https://wa.me/2348103709008?text=Hi%20Jbees%20Lounge,%20I%20would%20like%20to%20book%20a%20table" target="_blank" rel="noopener" class="btn btn-ghost">Book a Table</a>
+    </div>
+    <div class="hero-meta">
+      <div class="item">
+        <b>4.1<span style="font-size:.9rem;color:var(--muted)">★</span></b>
+        <span>140 Google reviews</span>
+      </div>
+      <div class="item">
+        <b>5</b>
+        <span>Experiences in one</span>
+      </div>
+      <div class="item">
+        <b>30–45<span style="font-size:.9rem;color:var(--muted)"> min</span></b>
+        <span>Delivery across Warri</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Eatery &amp; Restaurant</span><span>Premium Lounge</span><span>Grill &amp; BBQ</span><span>Games Arena</span><span>Luxury Salon</span>
+    <span>Eatery &amp; Restaurant</span><span>Premium Lounge</span><span>Grill &amp; BBQ</span><span>Games Arena</span><span>Luxury Salon</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2>Five experiences, one destination</h2>
+      <p>From a relaxed meal to a night out, Jbees brings dining, entertainment and grooming together in one elegant space.</p>
+    </div>
+    <div class="services-grid">
+      <article class="svc reveal">
+        <span class="svc-num">01</span>
+        <div class="svc-img"><img src="images/eatery.jpg" alt="Jbees eatery and restaurant"></div>
+        <div class="svc-body"><h3>Eatery &amp; Restaurant</h3><p>Exquisite dining with premium cuisine and an elegant, well-furnished ambiance.</p></div>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">02</span>
+        <div class="svc-img"><img src="images/cocktails.jpg" alt="Jbees premium lounge and cocktails"></div>
+        <div class="svc-body"><h3>Premium Lounge</h3><p>Sophisticated cocktails and premium spirits, crafted by our mixologists.</p></div>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">03</span>
+        <div class="svc-img"><img src="images/grillplatter.jpg" alt="Jbees grill and BBQ platter"></div>
+        <div class="svc-body"><h3>Grill &amp; BBQ</h3><p>Mouth-watering flame-grilled specialties and authentic barbecue flavours.</p></div>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">04</span>
+        <div class="svc-img"><img src="images/games.jpg" alt="Jbees games arena"></div>
+        <div class="svc-body"><h3>Games Arena</h3><p>A state-of-the-art gaming experience with the latest entertainment.</p></div>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-num">05</span>
+        <div class="svc-img"><img src="images/lounge.jpg" alt="Jbees luxury salon"></div>
+        <div class="svc-body"><h3>Luxury Salon</h3><p>Premium grooming and beauty services in a calm, relaxing environment.</p></div>
+      </article>
+      <article class="svc reveal" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,var(--ink-3),var(--ink-2));padding:34px">
+        <h3 style="font-size:1.7rem;margin-bottom:10px">One roof.<br>Every mood.</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:20px">Dine, unwind, play and get groomed — without leaving the premises.</p>
+        <a href="#contact" class="btn btn-ghost" style="align-self:flex-start">Plan Your Visit</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section menu" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Menu</span>
+      <h2>Culinary masterpieces</h2>
+      <p>A taste of what's on offer — from Delta specialties to grill favourites and fresh, healthy picks.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Signature</span><img src="images/asunrice.jpg" alt="Asun Jollof Rice"></div>
+        <div class="dish-body"><h4>Asun Jollof Rice</h4><p>Spicy peppered goat meat with flavourful jollof rice.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Grill Special</span><img src="images/prawns.jpg" alt="Grilled Prawns"></div>
+        <div class="dish-body"><h4>Grilled Prawns</h4><p>Fresh prawns grilled to perfection with special spices.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Delta Specialty</span><img src="images/bangasoup.jpg" alt="Banga Soup"></div>
+        <div class="dish-body"><h4>Banga Soup</h4><p>Traditional palm-nut soup served with starch.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Morning Favourite</span><img src="images/breakfastplatter.jpg" alt="Breakfast Platter"></div>
+        <div class="dish-body"><h4>Breakfast Platter</h4><p>A complete Nigerian breakfast experience.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Lounge Special</span><img src="images/cocktails.jpg" alt="Premium Cocktails"></div>
+        <div class="dish-body"><h4>Premium Cocktails</h4><p>Signature cocktails crafted by our mixologists.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Chef's Choice</span><img src="images/pizza2.jpg" alt="Special Pizza"></div>
+        <div class="dish-body"><h4>Special Pizza</h4><p>Freshly baked with premium toppings.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Grill Master</span><img src="images/grillplatter.jpg" alt="Mixed Grill Platter"></div>
+        <div class="dish-body"><h4>Mixed Grill Platter</h4><p>Assorted meats and seafood grilled to perfection.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Local Delight</span><img src="images/okra.jpg" alt="Seafood Okra"></div>
+        <div class="dish-body"><h4>Seafood Okra</h4><p>Fresh okra with assorted seafood.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Healthy Choice</span><img src="images/jbees-parfait.jpg" alt="Fruit Parfaits"></div>
+        <div class="dish-body"><h4>Fruit Parfaits</h4><p>Layered yogurt with fresh fruits and granola.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Warm &amp; Spicy</span><img src="images/peppersoup.jpg" alt="Pepper Soup"></div>
+        <div class="dish-body"><h4>Pepper Soup</h4><p>Spicy Nigerian pepper soup with assorted meat.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Perfect Sharing</span><img src="images/smallchops.jpg" alt="Snacks Platter"></div>
+        <div class="dish-body"><h4>Snacks Platter</h4><p>Assorted Nigerian snacks and finger foods.</p></div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img"><span class="tag">Refreshing</span><img src="images/smoothies.jpg" alt="Fresh Fruit Juice"></div>
+        <div class="dish-body"><h4>Fresh Fruit Juice</h4><p>100% natural fruit juices and smoothies.</p></div>
+      </article>
+    </div>
+    <div class="menu-cta reveal">
+      <a href="https://jbees.com.ng/menu" target="_blank" rel="noopener" class="btn btn-gold">View the Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap split">
+    <div class="split-img reveal"><img src="images/eatery.jpg" alt="Inside Jbees eatery"></div>
+    <div class="split-txt reveal">
+      <span class="eyebrow">About Jbees</span>
+      <h2>A modern hangout just past FUPRE</h2>
+      <p>Well positioned just after the Federal University of Petroleum Resources, Effurun (FUPRE), Jbees has become one of Warri's favourite places to eat well and unwind. The space is modern and neat, with a beautiful interior and well-furnished seating.</p>
+      <p>Guests consistently praise the environment, the food and the easy, welcoming atmosphere — the kind of place you return to.</p>
+      <ul class="feat-list">
+        <li><span><b>Wheelchair-accessible entrance</b> and parking space inside the premises.</span></li>
+        <li><span><b>Modern, neat interior</b> with comfortable, well-furnished seating.</span></li>
+        <li><span><b>Five experiences</b> — eatery, lounge, grill, games arena and salon.</span></li>
+        <li><span><b>Delivery across Warri</b> in 30–45 minutes, contactless and hygienic.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Guest Reviews</span>
+      <h2>What Warri is saying</h2>
+    </div>
+    <div class="rating-hero reveal">
+      <div class="rating-big">4.1</div>
+      <div class="rating-meta">
+        <div class="stars">★★★★☆</div>
+        <p>Based on 140 Google reviews</p>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <article class="rev reveal">
+        <span class="quote">”</span>
+        <div class="stars">★★★★★</div>
+        <p>Well positioned just after Federal University of Petroleum Resources, Effurun (FUPRE). The place looks modern, and neat, with a good wheelchair accessible entrance and parking space inside the premises.</p>
+        <div class="who"><div class="avatar">E</div><div><b>Emmanuel Ologbo</b><span>Local Guide · Google review</span></div></div>
+      </article>
+      <article class="rev reveal">
+        <span class="quote">”</span>
+        <div class="stars">★★★★★</div>
+        <p>One of the best places to eat good meals in Warri. Well furnished seats and a beautiful interior.</p>
+        <div class="who"><div class="avatar">N</div><div><b>Nosakhare Osakue</b><span>Local Guide · Google review</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="section delivery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Delivery</span>
+      <h2>We bring the chow to your door</h2>
+      <p>Your favourite meals, delivered fresh and hot right to your doorstep — anywhere in Warri.</p>
+    </div>
+    <div class="del-grid">
+      <div class="del-card reveal"><div class="ic">⚡</div><h4>Fast Delivery</h4><p>30–45 minutes average, so your food arrives hot.</p></div>
+      <div class="del-card reveal"><div class="ic">📍</div><h4>Wide Coverage</h4><p>We deliver to all areas of Warri and its environs.</p></div>
+      <div class="del-card reveal"><div class="ic">🛡️</div><h4>Contactless</h4><p>Safe and hygienic delivery, handled with care.</p></div>
+    </div>
+    <div class="del-actions reveal">
+      <a href="tel:+2348103709008" class="btn btn-gold">Call to Order</a>
+      <a href="https://wa.me/2348103709008?text=Hi%20Jbees%20Lounge,%20I%20would%20like%20to%20place%20a%20delivery%20order" target="_blank" rel="noopener" class="btn btn-ghost">Order on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Find Jbees in Warri</h2>
+      <p>Drop in, call ahead, or message us on WhatsApp to reserve a table.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="info-block">
+          <div class="lbl">Address</div>
+          <div class="val">48, Ugbomoro–FUPRE Road,<br>Warri 330102, Delta State, Nigeria</div>
+        </div>
+        <div class="info-block">
+          <div class="lbl">Phone</div>
+          <div class="val"><a href="tel:+2348103709008">+234 810 370 9008</a></div>
+        </div>
+        <div class="info-block">
+          <div class="lbl">Email</div>
+          <div class="val"><a href="mailto:jbeesglobal@gmail.com">jbeesglobal@gmail.com</a></div>
+        </div>
+        <div class="info-block">
+          <div class="lbl">Opening Hours</div>
+          <div id="statusPill" class="status-pill"><span class="dot"></span><span id="statusText">Checking…</span></div>
+          <table class="hours-table" id="hoursTable">
+            <tr data-day="1"><td>Monday</td><td>9:00 AM – 9:00 PM</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>9:00 AM – 9:00 PM</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>9:00 AM – 9:00 PM</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>9:00 AM – 9:00 PM</td></tr>
+            <tr data-day="5"><td>Friday</td><td>9:00 AM – 9:00 PM</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>Open 24 hours</td></tr>
+            <tr data-day="0"><td>Sunday</td><td>Open 24 hours</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps?q=Jbees+Lounge+%26+Fast+Food,+Ugbomoro+FUPRE+Road,+Warri,+Delta,+Nigeria&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Jbees Lounge location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <img src="images/logo.png" alt="Jbees logo">
+          <span class="brand-txt"><b>Jbees</b><span>Lounge &amp; Fast Food</span></span>
+        </a>
+        <p>Where pleasure meets class. Premium dining, lounge, grill, games and salon in Ugbomoro, Warri.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Explore</h5>
+          <a href="#services">Experience</a>
+          <a href="#menu">Menu</a>
+          <a href="#about">About</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <a href="tel:+2348103709008">+234 810 370 9008</a>
+          <a href="mailto:jbeesglobal@gmail.com">jbeesglobal@gmail.com</a>
+          <a href="https://wa.me/2348103709008" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://jbees.com.ng" target="_blank" rel="noopener">jbees.com.ng</a>
+        </div>
+        <div class="foot-col">
+          <h5>Visit</h5>
+          <p>48, Ugbomoro–FUPRE Road</p>
+          <p>Warri 330102, Delta State</p>
+          <p>Mon–Fri 9AM–9PM</p>
+          <p>Sat–Sun 24 hours</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Jbees Lounge &amp; Fast Food. All rights reserved.</span>
+      <span>Warri · Delta State · Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    navLinks.classList.remove('open');
+  }));
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Opening hours + live status (Warri = UTC+1)
+  const hours = {
+    0: {open:0, close:24, label:'Open 24 hours'},   // Sunday
+    1: {open:9, close:21},
+    2: {open:9, close:21},
+    3: {open:9, close:21},
+    4: {open:9, close:21},
+    5: {open:9, close:21},
+    6: {open:0, close:24, label:'Open 24 hours'}    // Saturday
+  };
+  function warriNow(){
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset()*60000;
+    return new Date(utc + 60*60000); // UTC+1
+  }
+  function updateStatus(){
+    const w = warriNow();
+    const day = w.getDay();
+    const h = w.getHours() + w.getMinutes()/60;
+    const today = hours[day];
+    const isOpen = h >= today.open && h < today.close;
+    const pill = document.getElementById('statusPill');
+    const txt = document.getElementById('statusText');
+    if (isOpen){
+      pill.classList.remove('closed');
+      txt.textContent = today.close === 24 ? 'Open now · 24 hours' : 'Open now · closes ' + fmt(today.close);
+    } else {
+      pill.classList.add('closed');
+      txt.textContent = 'Closed now · opens ' + fmt(today.open);
+    }
+    document.querySelectorAll('#hoursTable tr').forEach(tr => {
+      tr.classList.toggle('today', Number(tr.dataset.day) === day);
+    });
+  }
+  function fmt(h){
+    if (h === 24) return '12 AM';
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    let hr = h % 12; if (hr === 0) hr = 12;
+    return hr + ' ' + ampm;
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+</script>
+</body>
+</html>
